@@ -1,0 +1,4 @@
+{
+  "payload": "{\"abi\":1,\"architecture\":\"esp32p4\",\"boards\":[\"jc8012p4a1c\",\"waveshare_7b\"],\"display\":{\"author\":\"Tactula\",\"category\":\"Widgets\",\"description\":\"Customisable clock widgets for your Tactula dashboard.\",\"icon\":\"mdi:clock-outline\",\"name\":\"Clock Studio\"},\"id\":\"clock-studio\",\"kind\":\"tactula-extension\",\"min_firmware\":\"3.0.0\",\"schema\":1,\"sequence\":752,\"sha256\":\"7fd8f521dd0ce8ec92b7d159b726ea7a661cd3327ca50352f615bb8b15580b54\",\"size\":13580,\"url\":\"https://raw.githubusercontent.com/MrSleeps/tactula-Extensions/main/releases/clock-studio-v1.0.0-esp32p4/native-clock-studio-esp32p4.elf\",\"version\":\"1.0.0\"}",
+  "signature": "3044022033248458d1e1f3278c53889a507192344f9fd085b463405a75eb5dad42adfde40220755008426049d527248f30ee49e8ae10eb2d2a73fef3308972384c5772e4db29"
+}

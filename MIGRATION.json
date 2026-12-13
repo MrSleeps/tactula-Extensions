@@ -1,0 +1,4 @@
+{
+  "payload": "{\"floors\":{\"bambu\":{\"sequences\":{\"esp32p4\":735,\"esp32s3\":734},\"version\":\"0.1.0\"},\"climate\":{\"sequences\":{\"esp32p4\":726,\"esp32s3\":725},\"version\":\"0.1.0\"},\"clock-studio\":{\"sequences\":{\"esp32p4\":728,\"esp32s3\":727},\"version\":\"0.1.0\"},\"media-player\":{\"sequences\":{\"esp32p4\":730,\"esp32s3\":729},\"version\":\"0.1.0\"},\"news\":{\"sequences\":{\"esp32p4\":742,\"esp32s3\":741},\"version\":\"0.1.0\"},\"voice-assist\":{\"sequences\":{\"esp32p4\":731},\"version\":\"0.1.0\"},\"weather-plus\":{\"sequences\":{\"esp32p4\":740,\"esp32s3\":739},\"version\":\"0.1.0\"}},\"kind\":\"tactula-extension-migration\",\"schema\":1}",
+  "signature": "304502202b9075da09bf29051e5228fcfe34511c606a71be08e7d13816fb6afc2de89f26022100ed9ce1a4de221e4d3a0b90eb5050a49ea602e4821354ef22a7307f472e399957"
+}

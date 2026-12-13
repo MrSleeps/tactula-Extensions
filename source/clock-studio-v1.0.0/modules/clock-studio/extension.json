@@ -1,0 +1,13 @@
+{
+  "id": "clock-studio",
+  "name": "Clock Studio",
+  "description": "Customisable clock widgets for your Tactula dashboard.",
+  "author": "Tactula",
+  "category": "Widgets",
+  "icon": "mdi:clock-outline",
+  "boards": [
+    "jc3248w535",
+    "jc8012p4a1c",
+    "waveshare_7b"
+  ]
+}

@@ -1,0 +1,30 @@
+# Tactula Extensions
+
+Official extensions for Tactula V3. Add the features you want without changing firmware.
+
+## Install an extension
+
+1. Open your Tactula device's web interface and go to Extensions Manager.
+2. Refresh the catalogue, select an extension and install it.
+3. Start the extension if it is not already running. Enable autostart if you want it to run after a reboot.
+4. Follow the module's guide below to configure its settings or add widgets to a page.
+
+The device checks signed manifests, firmware and board compatibility before installation. Only extensions supported by your hardware are shown. Use Extensions Manager for updates and removal.
+
+## Build your own extension
+
+Read the [developer guide](docs/developer/README.md) for the complete SDK reference, lifecycle, rendering, Home Assistant hooks, build instructions and example source. The [SDK header](sdk/include/tactula_module_sdk.h) defines the exact interface.
+
+## Available extensions
+
+| Extension | Version | Supported hardware | Documentation |
+| --- | --- | --- | --- |
+| Clock Studio | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/clock-studio-v1.0.0/modules/clock-studio/USER_GUIDE.md) |
+
+## Source code and previous versions
+
+Every release contains its exact source, SDK, build scripts and user guide under [source/](source/). Architecture-specific binaries and signed manifests are in [releases/](releases/). Previous release snapshots retain their original documentation.
+
+Device catalogues: [ESP32-S3](catalogue.json) and [ESP32-P4](catalogue-esp32p4.json). These files are intended for the device, not manual installation.
+
+Native extensions run with firmware privileges. Install only extensions you trust.

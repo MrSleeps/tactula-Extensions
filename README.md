@@ -25,6 +25,7 @@ Read the [developer guide](docs/developer/README.md) for the complete SDK refere
 | Media Player | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/media-player-v1.0.0/modules/media-player/USER_GUIDE.md) |
 | News | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/news-v1.0.0/modules/news/USER_GUIDE.md) |
 | Voice Assist | 1.0.0 | Waveshare 7B | [User guide](source/voice-assist-v1.0.0/modules/voice-assist/USER_GUIDE.md) |
+| Weather Plus | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/weather-plus-v1.0.0/modules/weather-plus/USER_GUIDE.md) |
 
 ## Source code and previous versions
 

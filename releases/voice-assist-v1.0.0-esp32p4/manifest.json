@@ -1,0 +1,4 @@
+{
+  "payload": "{\"abi\":1,\"architecture\":\"esp32p4\",\"boards\":[\"waveshare_7b\"],\"display\":{\"author\":\"Tactula\",\"category\":\"Voice\",\"description\":\"Waveshare P4 local microWakeWord detection with private TensorFlow and Home Assistant Assist handoff.\",\"icon\":\"mdi:microphone\",\"name\":\"Voice Assist\"},\"id\":\"voice-assist\",\"kind\":\"tactula-extension\",\"min_firmware\":\"3.0.0\",\"schema\":1,\"sequence\":761,\"sha256\":\"4a44b26107c8e03a79ff9aec76fb746ff2352d41a001f54b0fa0689986e2a698\",\"size\":290419,\"url\":\"https://raw.githubusercontent.com/MrSleeps/tactula-Extensions/main/releases/voice-assist-v1.0.0-esp32p4/native-voice-assist-esp32p4.elf\",\"version\":\"1.0.0\"}",
+  "signature": "304402204afde57b4aad177c4d78fe8d2b92a6eee61a306589886aa96fe37956472817ea0220575d4d5f1d190ae7d99fa41e82e24c066f15ce9330ec14fbfbe43301f660ddea"
+}

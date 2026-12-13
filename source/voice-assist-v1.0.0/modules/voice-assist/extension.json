@@ -1,0 +1,11 @@
+{
+  "id": "voice-assist",
+  "name": "Voice Assist",
+  "description": "Waveshare P4 local microWakeWord detection with private TensorFlow and Home Assistant Assist handoff.",
+  "author": "Tactula",
+  "category": "Voice",
+  "icon": "mdi:microphone",
+  "boards": [
+    "waveshare_7b"
+  ]
+}

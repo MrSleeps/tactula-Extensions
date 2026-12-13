@@ -1,0 +1,4 @@
+{
+  "payload": "{\"abi\":1,\"architecture\":\"esp32p4\",\"boards\":[\"jc8012p4a1c\",\"waveshare_7b\"],\"display\":{\"author\":\"Tactula\",\"category\":\"Home Assistant\",\"description\":\"Headline, news list and ticker widgets for Home Assistant RSS feed sensors.\",\"icon\":\"mdi:newspaper\",\"name\":\"News\"},\"id\":\"news\",\"kind\":\"tactula-extension\",\"min_firmware\":\"3.0.0\",\"schema\":1,\"sequence\":760,\"sha256\":\"eeb721755dfcc2dd745727c34d99528bc8abe83f09e06b0a34fc062634c4db9c\",\"size\":6808,\"url\":\"https://raw.githubusercontent.com/MrSleeps/tactula-Extensions/main/releases/news-v1.0.0-esp32p4/native-news-esp32p4.elf\",\"version\":\"1.0.0\"}",
+  "signature": "3045022077f60f1d6d9dd3cea940cef25c88ef20074584300423e9ab5989fba86a0dc24b0221008f31bfb69398d5af00d9f28710789721afe450269ab8e37662e34ada9dfb9ec6"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "news",
+  "name": "News",
+  "description": "Headline, news list and ticker widgets for Home Assistant RSS feed sensors.",
+  "author": "Tactula",
+  "category": "Home Assistant",
+  "icon": "mdi:newspaper",
+  "boards": [
+    "jc3248w535",
+    "jc8012p4a1c",
+    "waveshare_7b"
+  ]
+}

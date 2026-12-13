@@ -1,0 +1,13 @@
+{
+  "id": "media-player",
+  "name": "Media Player",
+  "description": "Home Assistant media player controls and playback information.",
+  "author": "Tactula",
+  "category": "Media",
+  "icon": "mdi:music",
+  "boards": [
+    "jc3248w535",
+    "jc8012p4a1c",
+    "waveshare_7b"
+  ]
+}

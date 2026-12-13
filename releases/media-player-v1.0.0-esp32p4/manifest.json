@@ -1,0 +1,4 @@
+{
+  "payload": "{\"abi\":1,\"architecture\":\"esp32p4\",\"boards\":[\"jc8012p4a1c\",\"waveshare_7b\"],\"display\":{\"author\":\"Tactula\",\"category\":\"Media\",\"description\":\"Home Assistant media player controls and playback information.\",\"icon\":\"mdi:music\",\"name\":\"Media Player\"},\"id\":\"media-player\",\"kind\":\"tactula-extension\",\"min_firmware\":\"3.0.0\",\"schema\":1,\"sequence\":758,\"sha256\":\"d92b3c3aa44bce97aaaa525cd539c5a012027af878b2a727ebb94cf56d345fc4\",\"size\":20520,\"url\":\"https://raw.githubusercontent.com/MrSleeps/tactula-Extensions/main/releases/media-player-v1.0.0-esp32p4/native-media-player-esp32p4.elf\",\"version\":\"1.0.0\"}",
+  "signature": "30450221009c59b212048f8a1ff3058bf4695ba004308f26c60e25c6ddab2776ad7f94849d022000dd1d3f59d177af88080ed2f2a34d0c2dbcc9c94d37a55aab9dbe38d5aa05e0"
+}

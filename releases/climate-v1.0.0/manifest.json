@@ -1,0 +1,4 @@
+{
+  "payload": "{\"abi\":1,\"architecture\":\"esp32s3\",\"boards\":[\"jc3248w535\"],\"display\":{\"author\":\"Tactula\",\"category\":\"Integrations\",\"description\":\"Home Assistant thermostat controls, current and target temperature, and HVAC modes.\",\"icon\":\"mdi:thermostat\",\"name\":\"Climate\"},\"id\":\"climate\",\"kind\":\"tactula-extension\",\"min_firmware\":\"3.0.0\",\"schema\":1,\"sequence\":755,\"sha256\":\"08f46a3035ebecf26acc457603ae829a7f4694d41eac416ebfd80d371b831b52\",\"size\":18376,\"url\":\"https://raw.githubusercontent.com/MrSleeps/tactula-Extensions/main/releases/climate-v1.0.0/native-climate-esp32s3.elf\",\"version\":\"1.0.0\"}",
+  "signature": "3045022013a24eda9759c22437b80367cd06caf16c9f19358ebf78ba815fb49bee1ddb5b022100922a871104047367f1f3808d6f31a5876e63d32bcc733386b19034ddb419559a"
+}

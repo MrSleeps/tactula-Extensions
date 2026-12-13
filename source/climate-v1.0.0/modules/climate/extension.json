@@ -1,0 +1,13 @@
+{
+  "id": "climate",
+  "name": "Climate",
+  "description": "Home Assistant thermostat controls, current and target temperature, and HVAC modes.",
+  "author": "Tactula",
+  "category": "Integrations",
+  "icon": "mdi:thermostat",
+  "boards": [
+    "jc3248w535",
+    "jc8012p4a1c",
+    "waveshare_7b"
+  ]
+}

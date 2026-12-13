@@ -1,0 +1,83 @@
+
+              <div class="page-header">
+                <h1 class="page-h1">Bambu printer</h1>
+                <p class="page-lede">Connect your P1S and monitor its print progress, temperatures, AMS, and chamber light.</p>
+              </div>
+              <div class="card"><div class="field"><label class="field-label" for="modPrDevice">Printer</label><div class="select-wrap"><select id="modPrDevice"></select></div></div></div>
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Printer status</h2>
+                  <span class="tag" id="modPrState">Loading</span>
+                </div>
+                <p class="field-hint" id="modPrFault" role="status"></p>
+                <h3 class="card-title" id="modPrJob" style="margin:14px 0">No job</h3>
+                <progress class="pr-progress" id="modPrProgress" max="100" value="0"></progress>
+                <div class="pr-metrics">
+                  <div class="pr-metric"><span>Progress</span><strong id="modPrPct">—</strong></div>
+                  <div class="pr-metric"><span>Time left</span><strong id="modPrTime">—</strong></div>
+                  <div class="pr-metric"><span>Layer</span><strong id="modPrLayer">—</strong></div>
+                  <div class="pr-metric"><span>Nozzle</span><strong id="modPrNozzle">—</strong></div>
+                  <div class="pr-metric"><span>Bed</span><strong id="modPrBed">—</strong></div>
+                  <div class="pr-metric"><span>Chamber</span><strong id="modPrChamber">—</strong></div>
+                </div>
+                <h3 class="card-title" style="margin-top:20px">AMS</h3>
+                <div class="pr-ams" id="modPrAms">No AMS data yet</div>
+                <h3 class="card-title" style="margin-top:20px">Chamber light</h3>
+                <div class="maintenance-actions" style="margin-top:10px">
+                  <button type="button" class="btn" id="modPrLightOn" disabled>Turn on</button>
+                  <button type="button" class="btn" id="modPrLightOff" disabled>Turn off</button>
+                </div>
+              </div>
+              <div class="card">
+                <h2 class="card-title">Printer connection</h2>
+                <p class="field-hint">Home Assistant connection is supported. Direct LAN settings are disabled until the LAN backend is available.</p>
+                <form id="modPrConfig">
+                  <label class="check-row standalone">
+                    <input type="checkbox" id="modPrEnabled" name="enabled" />
+                    <span class="check-box"></span>
+                    <span class="check-text"><strong>Enable printer</strong></span>
+                  </label>
+                  <div class="grid-2">
+                    <div class="field">
+                      <label class="field-label" for="modPrSource">Connection source</label>
+                      <div class="select-wrap"><select id="modPrSource" name="source">
+                        <option value="lan" disabled>Direct LAN (not yet available)</option>
+                        <option value="ha">Home Assistant Bambu integration</option>
+                      </select></div>
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="modPrAddress">Printer IP or hostname</label>
+                      <input type="text" disabled id="modPrAddress" name="address" maxlength="128" placeholder="192.168.1.50" />
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="modPrDisplayName">Printer display name</label>
+                      <input type="text" id="modPrDisplayName" name="display_name" maxlength="48" placeholder="e.g. Kung Fu Printer" />
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="modPrCamera">Home Assistant camera entity (optional)</label>
+                      <input type="text" id="modPrCamera" name="camera" maxlength="128" placeholder="camera.printer_camera" list="modPr"CameraList" />
+                      <datalist id="modPrCameraList"></datalist>
+                      <p class="field-hint">Leave empty to use the printer icon.</p>
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="modPrCameraRefresh">Camera refresh (seconds)</label>
+                      <input type="number" id="modPrCameraRefresh" name="camera_refresh" min="15" max="600" value="60" />
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="modPrSerial">Printer serial number</label>
+                      <input type="text" readonly id="modPrSerial" name="serial" maxlength="80" placeholder="Serial number" />
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="modPrCode">LAN access code <span id="modPrHasCode"></span></label>
+                      <input type="password" disabled id="modPrCode" name="code" maxlength="80" autocomplete="new-password" placeholder="Leave blank to keep saved code" />
+                    </div>
+                  </div>
+                  <div class="maintenance-actions" style="margin-top:18px">
+                    <button type="button" class="btn" id="modPrDiscover">Find in Home Assistant</button>
+                    <button type="submit" class="btn btn-accent" id="modPrSave">Save printer</button>
+                  </div>
+                </form>
+                <p class="field-hint" style="margin-top:12px">For Home Assistant discovery, make sure your printer is switched on and available in Home Assistant.</p>
+                <p class="field-hint" id="modPrMessage" role="status" style="margin-top:12px"></p>
+              </div>
+            

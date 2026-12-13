@@ -19,6 +19,7 @@ Read the [developer guide](docs/developer/README.md) for the complete SDK refere
 
 | Extension | Version | Supported hardware | Documentation |
 | --- | --- | --- | --- |
+| Bambu Lab | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/bambu-v1.0.0/modules/bambu/USER_GUIDE.md) |
 | Clock Studio | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/clock-studio-v1.0.0/modules/clock-studio/USER_GUIDE.md) |
 
 ## Source code and previous versions

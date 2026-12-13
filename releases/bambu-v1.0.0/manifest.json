@@ -1,0 +1,4 @@
+{
+  "payload": "{\"abi\":1,\"architecture\":\"esp32s3\",\"boards\":[\"jc3248w535\"],\"display\":{\"author\":\"Tactula\",\"category\":\"Integrations\",\"description\":\"Printer monitoring, AMS, camera and printing progress widgets.\",\"icon\":\"mdi:printer-3d\",\"name\":\"Bambu Lab\"},\"id\":\"bambu\",\"kind\":\"tactula-extension\",\"min_firmware\":\"3.0.0\",\"schema\":1,\"sequence\":753,\"sha256\":\"fef4ec4d9d4136407822d613a3d4484a41cf8fb8aab01dc37cd113f788140449\",\"size\":325546,\"url\":\"https://raw.githubusercontent.com/MrSleeps/tactula-Extensions/main/releases/bambu-v1.0.0/native-bambu-esp32s3.elf\",\"version\":\"1.0.0\"}",
+  "signature": "304502204f18b1ed3e5899c5caf93b8eef249ed6fa9b5c02336cd65b2e9d85bd1e8717ce022100d710c9447a37e0b8c27b2a0d4ce0324748d2c091457555d75772df4d1a4dcfa1"
+}

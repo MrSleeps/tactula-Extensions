@@ -1,0 +1,13 @@
+{
+  "id": "bambu",
+  "name": "Bambu Lab",
+  "description": "Printer monitoring, AMS, camera and printing progress widgets.",
+  "author": "Tactula",
+  "category": "Integrations",
+  "icon": "mdi:printer-3d",
+  "boards": [
+    "jc3248w535",
+    "jc8012p4a1c",
+    "waveshare_7b"
+  ]
+}

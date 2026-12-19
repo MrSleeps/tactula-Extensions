@@ -1,0 +1,4 @@
+{
+  "payload": "{\"abi\":1,\"architecture\":\"esp32s3\",\"boards\":[\"jc3248w535\"],\"display\":{\"author\":\"Tactula\",\"category\":\"Home Assistant\",\"description\":\"Home Assistant calendar agenda and interactive month view.\",\"icon\":\"mdi:calendar-month\",\"name\":\"Calendar\"},\"id\":\"calendar\",\"kind\":\"tactula-extension\",\"min_firmware\":\"3.0.0\",\"schema\":1,\"sequence\":896,\"sha256\":\"fe4e83f77d3311d01c0560f7ac252c6a9f87b9826012b8b0d3b7220a9629c744\",\"size\":14100,\"url\":\"https://raw.githubusercontent.com/MrSleeps/tactula-Extensions/main/releases/calendar-v1.0.0/native-calendar-esp32s3.elf\",\"version\":\"1.0.0\"}",
+  "signature": "3045022100a8af3df0ed5d33a45599b3689bf9cf71a1abd61ce17ff86b1a83a4941a4ce5d602203e8bef7a52995dbda49497f2428453b357cf2e273d29f31f1683c9f3408ad553"
+}

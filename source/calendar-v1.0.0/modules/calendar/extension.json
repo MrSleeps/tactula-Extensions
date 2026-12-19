@@ -1,0 +1,9 @@
+{
+  "id": "calendar",
+  "name": "Calendar",
+  "description": "Home Assistant calendar agenda and interactive month view.",
+  "author": "Tactula",
+  "category": "Home Assistant",
+  "icon": "mdi:calendar-month",
+  "boards": ["jc3248w535", "jc8012p4a1c", "waveshare_7b"]
+}

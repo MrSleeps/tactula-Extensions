@@ -1,0 +1,4 @@
+{
+  "payload": "{\"abi\":1,\"architecture\":\"esp32s3\",\"boards\":[\"jc3248w535\"],\"display\":{\"author\":\"Tactula\",\"category\":\"Media\",\"description\":\"Quick access to Music Assistant playlists, albums, radio and other media via Home Assistant.\",\"icon\":\"mdi:music-circle\",\"name\":\"Music Assistant\"},\"id\":\"music-assistant\",\"kind\":\"tactula-extension\",\"min_firmware\":\"3.0.0\",\"schema\":1,\"sequence\":894,\"sha256\":\"4d1e673b4fb6bcb520c6937b86aae4d66f10af3bd05de883328737c6af20bee2\",\"size\":47340,\"url\":\"https://raw.githubusercontent.com/MrSleeps/tactula-Extensions/main/releases/music-assistant-v1.0.0/native-music-assistant-esp32s3.elf\",\"version\":\"1.0.0\"}",
+  "signature": "3045022073c3686a813c3c4985d0bb442144273296dcaa550a90328e46b4fd2768c4e16a02210081963f10d318cb83f33e71621f7389949c5ec5b340a83a1e8534ed5feca23e99"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "music-assistant",
+  "name": "Music Assistant",
+  "description": "Quick access to Music Assistant playlists, albums, radio and other media via Home Assistant.",
+  "author": "Tactula",
+  "category": "Media",
+  "icon": "mdi:music-circle",
+  "boards": [
+    "jc3248w535",
+    "jc8012p4a1c",
+    "waveshare_7b"
+  ]
+}

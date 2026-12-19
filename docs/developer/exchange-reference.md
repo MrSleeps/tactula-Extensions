@@ -44,12 +44,15 @@ FIELD kinds: text, password, camera, ha_entity, weather_entity, number, checkbox
 | 34 ARC_DRAG | RENDER | selection_index: primary 0 or secondary 1 → has_progress dragging, progress 0..1000. |
 | 35 DETAIL_REGISTER | START | widget: persistent renderer, value: optional JSON object of string options; requires SETTING_ENTITY. |
 | 36 DETAIL_CONTEXT | RENDER/ACTION | 0 inside detail surface, -1 otherwise. Reserve top-right 44px (64px large) for host close button. |
+| 55 DETAIL_OPEN | RENDER/ACTION | widget: own registered persistent renderer key. RENDER probes eligibility; ACTION requests opening the existing detail modal after the module returns. |
 | 14 HA_SERVICE | ACTION/WEB_ACTION | module: HA domain, widget: service, entity: target ID, value: service JSON. |
 | 37 HA_SERVICE_DEFERRED | ACTION | same as 14, width: delay 1–1000 ms; coalesces unsent same target/service calls. |
 | 38 HA_SERVICE_SUPERSEDE | ACTION | same as 14, secondary: deferred service to supersede atomically. |
 | 39 HA_SERVICE_REFRESH | ACTION | same as 14, width: optional delay 0–1000 ms, secondary: optional superseded service, height: refresh delay 5000–30000 ms; selected entity/domain must match. |
 
 No service calls are replayed on disconnect. Supersede does not cancel already transmitted calls. Detail surfaces restrict service target to the source entity/domain and retain source tile PIN checks. A single provider per domain can register a detail view; no automatic sensor-to-thermostat mapping.
+
+DETAIL_OPEN is the opt-in path for a module widget button to open another persistent renderer from the same module, independently of the domain detail provider. Probe with operation 55 in RENDER; only show the control if it returns 0. Call it with the target widget key in ACTION. The host inherits the source tile selection, rejects nested modals and rechecks source visibility and PIN. The detail renderer detects its context with operation 36; do not retain LVGL pointers when the modal closes. No arbitrary entity, module, or modal size can be supplied. The source entity must be configured in the module. Older hosts return -1; keep the existing non-modal experience. Music Assistant has a narrowly scoped exception allowing its own library to send music_assistant.play_media to the inherited media_player entity only.
 
 ## Home Assistant entity data and media
 
@@ -60,6 +63,7 @@ No service calls are replayed on disconnect. Supersede does not cancel already t
 | 49 HA_ATTRIBUTE_REGISTER | START | widget: attribute, entity: optional array object member, width: 0 scalar/1 array, progress: optional UTF-8 limit 1–512 (default 128). |
 | 50 HA_ATTRIBUTE_READ | RENDER | same projection, selection_index: 0–49 → value up to 128 bytes, height row count. |
 | 51 HA_ATTRIBUTE_READ_CHUNK | RENDER | same plus progress: byte offset → value next complete UTF-8 chunk, progress total bytes, height count. |
+| 64 HA_CALENDAR_EVENTS | RENDER | selected calendar only; width/height = start/exclusive end local YYYYMMDD (max 42 days); selection_index 0–47 → event fields and cache flags below. |
 | 32 HA_STATE | RENDER/ACTION | entity: selected ID → value state, title friendly name, unit, width revision; climate extras below. |
 | 40 HA_MEDIA_ATTRIBUTE | RENDER/ACTION | selected entity and selection match; widget: title/artist/album/app/source/source_at/picture/playback; source_at uses selection_index. |
 | 41 HA_MEDIA_ARTWORK | RENDER | selected entity, width/height 1–320; async artwork, poll with camera_poll. |
@@ -77,3 +81,5 @@ For new modules use generic attribute projections rather than the legacy news ac
 ## Example: thermostat service
 
 During ACTION with a selected climate entity, copy selection into entity, set module to climate, widget to set_temperature, value to {"temperature":21}, width to 700, then call HA_SERVICE_DEFERRED. Handle nonzero return. Never assume queue success means the device has changed temperature.
+
+Calendar events: 1=row, 0=loading, -1=unavailable, -2=end (including empty). On 1/-2, width=row count and height=flags (1=stale, 2=incomplete). On 1, title=start, secondary_title=end (exclusive), value=summary, secondary=location. Timestamps are device-local ISO date-times; all-day events are dates only. The firmware uses a bounded asynchronous authenticated calendar GET; credentials and raw response are never exposed. Probe TACTULA_CAP_CALENDAR in DEVICE_INFO before registering.

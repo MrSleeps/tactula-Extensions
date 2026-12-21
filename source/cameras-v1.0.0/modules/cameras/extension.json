@@ -1,0 +1,13 @@
+{
+  "id": "cameras",
+  "name": "Cameras",
+  "description": "View Home Assistant camera snapshots, with automatic refresh, an expanded camera view, and a camera cycle widget.",
+  "author": "Tactula",
+  "category": "Home Assistant",
+  "icon": "mdi:cctv",
+  "boards": [
+    "jc3248w535",
+    "jc8012p4a1c",
+    "waveshare_7b"
+  ]
+}

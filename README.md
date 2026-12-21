@@ -21,6 +21,7 @@ Read the [developer guide](docs/developer/README.md) for the complete SDK refere
 | --- | --- | --- | --- |
 | Bambu Lab | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/bambu-v1.0.0/modules/bambu/USER_GUIDE.md) |
 | Calendar | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/calendar-v1.0.0/modules/calendar/USER_GUIDE.md) |
+| Cameras | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/cameras-v1.0.0/modules/cameras/USER_GUIDE.md) |
 | Climate | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/climate-v1.0.0/modules/climate/USER_GUIDE.md) |
 | Clock Studio | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/clock-studio-v1.0.0/modules/clock-studio/USER_GUIDE.md) |
 | Media Player | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/media-player-v1.0.0/modules/media-player/USER_GUIDE.md) |

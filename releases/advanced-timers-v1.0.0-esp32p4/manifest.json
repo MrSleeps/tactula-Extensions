@@ -1,0 +1,4 @@
+{
+  "payload": "{\"abi\":1,\"architecture\":\"esp32p4\",\"boards\":[\"jc8012p4a1c\",\"waveshare_7b\"],\"display\":{\"author\":\"Tactula\",\"category\":\"Advanced Timers\",\"description\":\"Concurrent local countdowns, quick presets and optional Home Assistant timer controls.\",\"icon\":\"mdi:timer-outline\",\"name\":\"Advanced Timers\"},\"id\":\"advanced-timers\",\"kind\":\"tactula-extension\",\"min_firmware\":\"3.2.0\",\"schema\":1,\"sequence\":955,\"sha256\":\"a630f85e9594d8b317b7f5caf8bd7033cba2038e4d7bca1356c1d2ad935e2a1f\",\"size\":22368,\"url\":\"https://raw.githubusercontent.com/MrSleeps/tactula-Extensions/main/releases/advanced-timers-v1.0.0-esp32p4/native-advanced-timers-esp32p4.elf\",\"version\":\"1.0.0\"}",
+  "signature": "30450221008cbc3721873d898d8aec86789b706d0914f411192aaec8b4668dff246b1fbd8e0220614a526298c72c61b2969e9c66f4f31b90124f33192888fbc87a524753523fa9"
+}

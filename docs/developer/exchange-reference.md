@@ -22,9 +22,13 @@ Call `api->exchange_call(TACTULA_X_<NAME>)` after filling the host-owned `*api->
 | 21 CONNECTION | TICK | selection, title, entity: connected/pending/error/neutral, value, secondary: detail. |
 | 22 WIDGET_OPTION | START | widget: registered widget, entity: option key, title, secondary: pipe-separated allowed values or @color, value: default. |
 | 23 WIDGET_OPTION_READ | RENDER/ACTION | entity: option key → value for current widget. |
+| 58 WIDGET_ENTITY_LIST | START | after SETTING_ENTITY and REGISTER; widget: registered widget key, entity: list option-key prefix (1–30 characters), title: label, width: maximum 1–8 entries. Domain inherited from the module. |
+| 59 WIDGET_ENTITY_AT | RENDER/ACTION | entity: list prefix, selection_index: slot (0–limit-1) → value: validated entity ID or empty. Returns 0, or -1 for invalid/unsupported use. |
 | 24 NOTIFICATION | TICK/ACTION | widget: notification key, title, value: message, secondary: optional continuation, entity: info/warning/error, has_progress: persistent. |
 
 FIELD kinds: text, password, camera, ha_entity, weather_entity, number, checkbox (0/1), select (pipe-separated options), color and action. For ha_entity use secondary=domain, default empty or matching ID. The host persists validated values separately from ELF files. A password field is omitted from the ordinary status values; do not assume encrypted storage. Limits: 16 fields, eight cards, 32 widget options, 48 live rows, eight connection rows. Read per-device fields using an allowed selection. Action fields invoke WEB_ACTION; inspect the current widget/key and report with operation 20. See Bambu/Voice source for advanced portal assets; generic fields are the preferred portable approach.
+
+From firmware 3.1.0, a native widget can register one ordered Home Assistant entity list instead of its single-entity picker. Probe `TACTULA_CAP_WIDGET_ENTITY_LIST` via DEVICE_INFO/capabilities. The designer stores the ordered selections as string options with keys prefix0 to prefix7, subject to the existing 63-character value and 512-byte total widget-option limits. Reserve these keys for the list. Each widget has its own list; it is not automatically subscribed to HA state. Use an authenticated host API that accepts explicit entity IDs, and treat missing cached state as unavailable whenever cached state is required. See Cameras for an example.
 
 ## Rendering, device information and actions
 

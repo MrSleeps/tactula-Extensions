@@ -4,6 +4,10 @@
 
 Use MENU, CARD and FIELD during START to register settings. The host generates controls and validates saved values. FIELD_READ reads a saved value, using the selected scope for per-device fields. Fields survive binary updates and are removed with the module. Use WEB_STATUS and LIVE for read-only live data, and a FIELD of kind action to expose a button. On WEB_ACTION the exchange contains the action key in widget and the scope in selection; report success through WEB_ACTION with progress=1. The host checks that the action was registered and that the scope is valid.
 
+## Per-widget entity lists
+
+Starting with Tactula 3.1.0, use WIDGET_ENTITY_LIST after SETTING_ENTITY and widget registration when a widget needs an ordered selection of multiple Home Assistant entities. The host renders add, remove and reorder controls directly in the Dashboard editor's Properties panel and persists the choices with the individual widget. WIDGET_ENTITY_AT reads a slot in the active widget; it does not create HA state subscriptions. Probe the capability before registration, and specify 3.1.0 or later as the minimum firmware when releasing a module that requires it. Other widgets in the same module can continue using single-entity selectors. See [the exchange reference](exchange-reference.md) for limits and arguments.
+
 ## Custom pages
 
 For a more complex UI, provide these three files in the module directory:

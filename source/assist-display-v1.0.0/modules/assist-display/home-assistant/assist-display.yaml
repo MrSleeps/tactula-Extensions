@@ -1,0 +1,47 @@
+blueprint:
+  name: Tactula Assist Display - satellite states
+  description: Mirror an Assist satellite to a Tactula over its existing MQTT extension command topic. No audio is sent.
+  domain: automation
+  source_url: https://github.com/MrSleeps/tactula-Modules/blob/main/modules/assist-display/home-assistant/assist-display.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    satellite:
+      name: Assist satellite
+      selector:
+        entity:
+          domain: assist_satellite
+    suffix:
+      name: Tactula MQTT device suffix
+      description: Six hexadecimal characters from the device MQTT identifier (without tactula_).
+      selector:
+        text: {}
+variables:
+  satellite: !input satellite
+  suffix: !input suffix
+mode: queued
+max: 10
+triggers:
+  - trigger: state
+    entity_id: !input satellite
+    to: null
+    id: phase
+  - trigger: time_pattern
+    seconds: "/5"
+    id: heartbeat
+  - trigger: homeassistant
+    event: start
+    id: startup
+conditions:
+  - condition: template
+    value_template: "{{ suffix | regex_match('^[a-fA-F0-9]{6}$') }}"
+actions:
+  - variables:
+      phase: "{{ {'listening':'orb-listening','processing':'orb-thinking','responding':'orb-speaking'}.get(states(satellite),'orb-idle') }}"
+  - condition: template
+    value_template: "{{ trigger is not defined or trigger.id != 'heartbeat' or phase != 'orb-idle' }}"
+  - action: mqtt.publish
+    data:
+      topic: "tactula/{{ suffix | lower }}/extensions/assist-display/set"
+      retain: false
+      payload: "{{ {'action':phase,'sent_at':as_timestamp(now()) | int} | to_json }}"

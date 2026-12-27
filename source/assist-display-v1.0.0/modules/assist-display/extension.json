@@ -1,0 +1,9 @@
+{
+  "id": "assist-display",
+  "name": "Assist Display",
+  "description": "Animated, silent conversation feedback from external Home Assistant Assist satellites.",
+  "author": "Tactula",
+  "category": "Voice",
+  "icon": "mdi:waveform",
+  "boards": ["jc8012p4a1c", "waveshare_7b"]
+}

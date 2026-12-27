@@ -1,0 +1,4 @@
+{
+  "payload": "{\"abi\":1,\"architecture\":\"esp32p4\",\"boards\":[\"jc8012p4a1c\",\"waveshare_7b\"],\"display\":{\"author\":\"Tactula\",\"category\":\"Voice\",\"description\":\"Animated, silent conversation feedback from external Home Assistant Assist satellites.\",\"icon\":\"mdi:waveform\",\"name\":\"Assist Display\"},\"id\":\"assist-display\",\"kind\":\"tactula-extension\",\"min_firmware\":\"3.3.0\",\"schema\":1,\"sequence\":974,\"sha256\":\"41232440dae27d53e32e709cbe9e408c8f6604b34c3d90e3ac628fed48267bfa\",\"size\":4372,\"url\":\"https://raw.githubusercontent.com/MrSleeps/tactula-Extensions/main/releases/assist-display-v1.0.0-esp32p4/native-assist-display-esp32p4.elf\",\"version\":\"1.0.0\"}",
+  "signature": "304502203bf971e3c5b8b8f4fcc4f440aa555c38a0a189ca1ae4a4e6dd6a401405e1e38c0221008f4bb7c1be2392ffdd8462d4e07f31dc52644105524e8fead8f9d51d71dc5612"
+}

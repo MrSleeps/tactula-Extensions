@@ -20,6 +20,7 @@ Read the [developer guide](docs/developer/README.md) for the complete SDK refere
 | Extension | Version | Supported hardware | Documentation |
 | --- | --- | --- | --- |
 | Advanced Timers | 1.0.1 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/advanced-timers-v1.0.1/modules/advanced-timers/USER_GUIDE.md) |
+| Assist Display | 1.0.0 | Guition P4, Waveshare 7B | [User guide](source/assist-display-v1.0.0/modules/assist-display/USER_GUIDE.md) |
 | Bambu Lab | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/bambu-v1.0.0/modules/bambu/USER_GUIDE.md) |
 | Calendar | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/calendar-v1.0.0/modules/calendar/USER_GUIDE.md) |
 | Cameras | 1.0.0 | Guition S3, Guition P4, Waveshare 7B | [User guide](source/cameras-v1.0.0/modules/cameras/USER_GUIDE.md) |

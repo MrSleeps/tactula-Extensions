@@ -1,0 +1,90 @@
+blueprint:
+  name: Tactula Assist Display - satellite states and captions
+  description: Mirror an Assist satellite to a Tactula over its existing MQTT extension command topic. Sends optional text from two transcript sensors; no audio is sent. Use instead of the states-only blueprint.
+  domain: automation
+  source_url: https://github.com/MrSleeps/tactula-Modules/blob/main/modules/assist-display/home-assistant/assist-display-captions.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    satellite:
+      name: Assist satellite
+      selector:
+        entity:
+          domain: assist_satellite
+    suffix:
+      name: Tactula MQTT device suffix
+      description: Six hexadecimal characters from the device MQTT identifier (without tactula_).
+      selector:
+        text: {}
+    heard:
+      name: Last heard text sensor
+      selector:
+        entity:
+          domain: sensor
+    reply:
+      name: Last reply text sensor
+      selector:
+        entity:
+          domain: sensor
+variables:
+  satellite: !input satellite
+  suffix: !input suffix
+  heard: !input heard
+  reply: !input reply
+mode: queued
+max: 10
+triggers:
+  - trigger: state
+    entity_id: !input satellite
+    to: null
+    id: phase
+  - trigger: time_pattern
+    seconds: "/5"
+    id: heartbeat
+  - trigger: state
+    entity_id: !input heard
+    to: null
+    id: heard
+  - trigger: state
+    entity_id: !input reply
+    to: null
+    id: reply
+  - trigger: homeassistant
+    event: start
+    id: startup
+conditions:
+  - condition: template
+    value_template: "{{ suffix | regex_match('^[a-fA-F0-9]{6}$') }}"
+actions:
+  - variables:
+      phase: "{{ {'listening':'orb-listening','processing':'orb-thinking','responding':'orb-speaking'}.get(states(satellite),'orb-idle') }}"
+  - condition: template
+    value_template: "{{ trigger is not defined or trigger.id != 'heartbeat' or phase != 'orb-idle' }}"
+  - action: mqtt.publish
+    data:
+      topic: "tactula/{{ suffix | lower }}/extensions/assist-display/set"
+      retain: false
+      payload: "{{ {'action':phase,'sent_at':as_timestamp(now()) | int} | to_json }}"
+  # Only send a newly reported sensor value during the active conversation.
+  # Never replay the previous conversation's text at start or on heartbeat.
+  - if:
+      - condition: template
+        value_template: >-
+          {{ trigger is defined and trigger.id in ['heard','reply'] and
+             phase in ['orb-thinking','orb-speaking'] and trigger.to_state is not none and
+             trigger.to_state.state not in ['unknown','unavailable',''] and
+             states(trigger.entity_id) == trigger.to_state.state and
+             0 <= as_timestamp(now()) - as_timestamp(trigger.to_state.last_updated) < 5 and
+             as_timestamp(trigger.to_state.last_updated) >= as_timestamp(states[satellite].last_changed) - 1 }}
+    then:
+      - variables:
+          # UTF-8 is at most four bytes per character; preserve the longer ASCII case.
+          caption: >-
+            {% set raw = trigger.to_state.state %}{{ raw[:128] if raw | regex_match('^[\\x00-\\x7f]*$') else raw[:32] }}
+      - action: mqtt.publish
+        data:
+          topic: "tactula/{{ suffix | lower }}/extensions/assist-display/set"
+          retain: false
+          payload: >-
+            {{ {'action':'orb-heard' if trigger.id == 'heard' else 'orb-reply',
+                'text':caption | string,'sent_at':as_timestamp(now()) | int} | to_json }}

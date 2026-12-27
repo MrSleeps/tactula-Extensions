@@ -1,0 +1,11 @@
+{
+  "id": "advanced-timers",
+  "name": "Advanced Timers",
+  "description": "Concurrent local countdowns, quick presets and optional Home Assistant timer controls.",
+  "author": "Tactula",
+  "category": "Advanced Timers",
+  "icon": "mdi:timer-outline",
+  "boards": ["jc3248w535", "jc8012p4a1c", "waveshare_7b"]
+}
+
+

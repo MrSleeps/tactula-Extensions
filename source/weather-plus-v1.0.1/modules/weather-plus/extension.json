@@ -1,0 +1,13 @@
+{
+  "id": "weather-plus",
+  "name": "Weather Plus",
+  "description": "Advanced Home Assistant weather observations and dashboard.",
+  "author": "Tactula",
+  "category": "Home Assistant",
+  "icon": "mdi:weather-partly-cloudy",
+  "boards": [
+    "jc3248w535",
+    "jc8012p4a1c",
+    "waveshare_7b"
+  ]
+}

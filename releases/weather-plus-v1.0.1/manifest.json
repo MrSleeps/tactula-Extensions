@@ -1,0 +1,4 @@
+{
+  "payload": "{\"abi\":1,\"architecture\":\"esp32s3\",\"boards\":[\"jc3248w535\"],\"display\":{\"author\":\"Tactula\",\"category\":\"Home Assistant\",\"description\":\"Advanced Home Assistant weather observations and dashboard.\",\"icon\":\"mdi:weather-partly-cloudy\",\"name\":\"Weather Plus\"},\"id\":\"weather-plus\",\"kind\":\"tactula-extension\",\"min_firmware\":\"3.0.0\",\"schema\":1,\"sequence\":986,\"sha256\":\"7a285eb80a04a193b20871c9732b27adc23d0883487d2d80ec4d535287f27c71\",\"size\":17660,\"url\":\"https://raw.githubusercontent.com/MrSleeps/tactula-Extensions/main/releases/weather-plus-v1.0.1/native-weather-plus-esp32s3.elf\",\"version\":\"1.0.1\"}",
+  "signature": "3046022100da1801e0d12fbfca61fa86c609ddeda8378b9fcd35558a307005e58c7dd23c4f022100fdb8e6e215c80b810f99468c90bd63eac4c2669f383524c301097704126421f1"
+}
